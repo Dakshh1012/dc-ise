@@ -1,0 +1,37 @@
+# Commands to Start Distributed File System
+
+## Terminal 1 - Backend Metadata Server (Port 8000)
+cd "C:\Users\Daksh\Desktop\dc\ise\dfs-project\backend"
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+## Terminal 2 - Chunk Server Node 1 (Port 8001)
+$env:NODE_ID="node-1"; $env:NODE_PORT="8001"; $env:NODE_URL="http://localhost:8001"
+cd "C:\Users\Daksh\Desktop\dc\ise\dfs-project\chunk_server"
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8001
+
+## Terminal 3 - Chunk Server Node 2 (Port 8002)
+$env:NODE_ID="node-2"; $env:NODE_PORT="8002"; $env:NODE_URL="http://localhost:8002"
+cd "C:\Users\Daksh\Desktop\dc\ise\dfs-project\chunk_server"
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8002
+
+## Terminal 4 - Chunk Server Node 3 (Port 8003)
+$env:NODE_ID="node-3"; $env:NODE_PORT="8003"; $env:NODE_URL="http://localhost:8003"
+cd "C:\Users\Daksh\Desktop\dc\ise\dfs-project\chunk_server"
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8003
+
+## Terminal 5 - Frontend (Port 5173)
+cd "C:\Users\Daksh\Desktop\dc\ise\dfs-project\frontend\dfs-frontend"
+npm run dev
+
+## Access Points:
+# Frontend: http://localhost:5173
+# Backend API Docs: http://localhost:8000/docs
+# Chunk Server 1: http://localhost:8001/docs
+# Chunk Server 2: http://localhost:8002/docs
+# Chunk Server 3: http://localhost:8003/docs
+
+## Health Check Commands:
+# Invoke-WebRequest -Uri "http://localhost:8000/docs" -Method GET
+# Invoke-WebRequest -Uri "http://localhost:8001/health" -Method GET
+# Invoke-WebRequest -Uri "http://localhost:8002/health" -Method GET
+# Invoke-WebRequest -Uri "http://localhost:8003/health" -Method GET
